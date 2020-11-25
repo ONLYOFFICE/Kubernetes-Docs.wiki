@@ -1,6 +1,6 @@
 All REAMDE commands in one place, from this version of project https://github.com/ONLYOFFICE/kube-documentserver/commit/4ce2b1ebe91a6cdef9afce0c9fc6240fb0903c92
 
-```
+```bash
 #!/bin/bash
 
 helm install nfs-server stable/nfs-server-provisioner \
@@ -27,7 +27,7 @@ helm install postgresql stable/postgresql \
 kubectl apply -f ./configmaps/statsd.yaml
 kubectl apply -f ./pods/statsd.yaml
 kubectl apply -f ./services/statsd.yaml
-./configmaps/documentserver.yaml # METRICS_ENABLED: "true"
+vim ./configmaps/documentserver.yaml # METRICS_ENABLED: "true"
 
 kubectl create secret generic license
 kubectl apply -f ./configmaps/documentserver.yaml
