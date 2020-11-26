@@ -57,6 +57,6 @@ kubectl apply -f ./configmaps/example.yaml
 kubectl apply -f ./pods/example.yaml
 
 kubectl apply -f ./services/documentserver-lb.yaml
-kubectl get service documentserver -o jsonpath="{.status.loadBalancer.ingress[*].hostname}"
+kubectl get service documentserver -o jsonpath="{.status.loadBalancer.ingress[*].ip}"
 # wait until some ip is shown and open it
 ```
