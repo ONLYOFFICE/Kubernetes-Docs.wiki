@@ -44,10 +44,12 @@ kubectl apply -f ./services/spellchecker.yaml
 kubectl apply -f ./services/example.yaml
 kubectl apply -f ./services/docservice.yaml
 kubectl apply -f ./deployments/docservice.yaml
+sleep 60
 kubectl get deployment docservice
 # wait to show READY 2/2
 
 kubectl apply -f ./deployments/converter.yaml
+sleep 60
 kubectl get deployment converter
 # wait to show READY 2/2
 
