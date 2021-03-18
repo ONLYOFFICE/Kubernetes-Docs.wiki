@@ -103,4 +103,11 @@ helm install grafana bitnami/grafana \
   --set dashboardsConfigMaps[5].fileName=documentserver-statsd-exporter.json
 
 kubectl apply -f ./ingresses/grafana.yaml
+
+# Get admin pass for grafana
+# Access via 
+# http(s)://your-domain-name/grafana/
+# user: Admin
+# pass: decoded
+kubectl get secret grafana-admin --namespace default -o jsonpath="{.data.GF_SECURITY_ADMIN_PASSWORD}" | base64 --decode
 ```
