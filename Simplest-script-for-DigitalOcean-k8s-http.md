@@ -1,5 +1,3 @@
-All REAMDE commands in one place, from this version of project https://github.com/ONLYOFFICE/kube-documentserver/commit/4ce2b1ebe91a6cdef9afce0c9fc6240fb0903c92
-
 ```bash
 #!/bin/bash
 
