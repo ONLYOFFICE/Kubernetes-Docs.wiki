@@ -3,6 +3,11 @@ All REAMDE commands in one place, from this version of project https://github.co
 ```bash
 #!/bin/bash
 
+helm repo add bitnami https://charts.bitnami.com/bitnami
+helm repo add ingress-nginx https://kubernetes.github.io/ingress-nginx
+helm repo add stable https://charts.helm.sh/stable
+helm repo update
+
 helm install nfs-server stable/nfs-server-provisioner \
   --set persistence.enabled=true \
   --set persistence.storageClass=do-block-storage \
@@ -12,24 +17,24 @@ sleep 60
 kubectl get pvc ds-files
 # Should see bound message
 
-helm install rabbitmq stable/rabbitmq
-helm install redis stable/redis \
+helm install rabbitmq bitnami/rabbitmq \
+  --set metrics.enabled=false
+helm install redis bitnami/redis \
   --set cluster.enabled=false \
-  --set usePassword=false
+  --set usePassword=false \
+  --set image.tag=5.0.7-debian-10-r51 \
+  --set metrics.enabled=false
 wget https://raw.githubusercontent.com/ONLYOFFICE/server/master/schema/postgresql/createdb.sql
 kubectl create configmap init-db-scripts \
   --from-file=./createdb.sql
 helm install postgresql stable/postgresql \
   --set initdbScriptsConfigMap=init-db-scripts \
   --set postgresqlDatabase=postgres \
-  --set persistence.size=8Gi  
-
-kubectl apply -f ./configmaps/statsd.yaml
-kubectl apply -f ./pods/statsd.yaml
-kubectl apply -f ./services/statsd.yaml
-vim ./configmaps/documentserver.yaml # METRICS_ENABLED: "true"
+  --set persistence.size=8Gi \
+  --set metrics.enabled=false  
 
 kubectl create secret generic license
+
 kubectl apply -f ./configmaps/documentserver.yaml
 kubectl create secret generic jwt \
   --from-literal=JWT_ENABLED=true \
