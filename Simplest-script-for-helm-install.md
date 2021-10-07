@@ -1,0 +1,36 @@
+Tested on DigitalOcean k8s
+
+```bash
+helm repo add bitnami https://charts.bitnami.com/bitnami
+helm repo add ingress-nginx https://kubernetes.github.io/ingress-nginx
+helm repo add stable https://charts.helm.sh/stable
+helm repo update
+
+helm install nfs-server stable/nfs-server-provisioner \
+  --set persistence.enabled=true \
+  --set persistence.storageClass=do-block-storage \
+  --set persistence.size=20Gi
+
+helm install rabbitmq bitnami/rabbitmq \
+  --set metrics.enabled=false
+
+helm install redis bitnami/redis \
+  --set architecture=standalone \
+  --set auth.enabled=false \
+  --set image.tag=5.0.7-debian-10-r51 \
+  --set metrics.enabled=false
+
+wget -O createdb.sql https://raw.githubusercontent.com/ONLYOFFICE/server/master/schema/postgresql/createdb.sql
+kubectl create configmap init-db-scripts \
+  --from-file=./createdb.sql
+helm install postgresql bitnami/postgresql \
+  --set initdbScriptsConfigMap=init-db-scripts \
+  --set postgresqlDatabase=postgres \
+  --set persistence.size=8Gi \
+  --set metrics.enabled=false
+
+helm install nginx-ingress ingress-nginx/ingress-nginx --set controller.publishService.enabled=true,controller.replicaCount=2
+helm install documentserver ./ --set example.enabled=true --set ingress.enabled=true
+sleep 60
+kubectl get ingress documentserver -o jsonpath="{.status.loadBalancer.ingress[*].ip}"
+```
