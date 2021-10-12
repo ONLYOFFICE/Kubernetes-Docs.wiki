@@ -30,6 +30,7 @@ helm install postgresql bitnami/postgresql \
   --set metrics.enabled=false
 
 helm install nginx-ingress ingress-nginx/ingress-nginx --set controller.publishService.enabled=true,controller.replicaCount=2
+sleep 60
 helm install documentserver ./ --set example.enabled=true --set ingress.enabled=true
 sleep 60
 kubectl get ingress documentserver -o jsonpath="{.status.loadBalancer.ingress[*].ip}"
