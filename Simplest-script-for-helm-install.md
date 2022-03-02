@@ -24,9 +24,9 @@ wget -O createdb.sql https://raw.githubusercontent.com/ONLYOFFICE/server/master/
 kubectl create configmap init-db-scripts \
   --from-file=./createdb.sql
 helm install postgresql bitnami/postgresql \
-  --set initdbScriptsConfigMap=init-db-scripts \
-  --set postgresqlDatabase=postgres \
-  --set persistence.size=8Gi \
+  --set primary.initdb.scriptsConfigMap=init-db-scripts \
+  --set auth.database=postgres \
+  --set primary.persistence.size=8Gi \
   --set metrics.enabled=false
 
 helm install nginx-ingress ingress-nginx/ingress-nginx --set controller.publishService.enabled=true,controller.replicaCount=2
@@ -63,10 +63,10 @@ wget -O createdb.sql https://raw.githubusercontent.com/ONLYOFFICE/server/master/
 kubectl create configmap init-db-scripts \
   --from-file=./createdb.sql
 helm install postgresql bitnami/postgresql \
-  --set initdbScriptsConfigMap=init-db-scripts \
-  --set postgresqlDatabase=postgres \
-  --set persistence.size=8Gi \
-  --set metrics.enabled=true
+  --set primary.initdb.scriptsConfigMap=init-db-scripts \
+  --set auth.database=postgres \
+  --set primary.persistence.size=8Gi \
+  --set metrics.enabled=false
 
 helm install statsd-exporter prometheus-community/prometheus-statsd-exporter \
   --set statsd.udpPort=8125 \
