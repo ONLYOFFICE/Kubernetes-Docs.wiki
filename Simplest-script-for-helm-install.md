@@ -43,6 +43,8 @@ With grafana:
 helm repo add bitnami https://charts.bitnami.com/bitnami
 helm repo add ingress-nginx https://kubernetes.github.io/ingress-nginx
 helm repo add stable https://charts.helm.sh/stable
+helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+helm repo add kube-state-metrics https://kubernetes.github.io/kube-state-metrics
 helm repo update
 
 helm install nfs-server stable/nfs-server-provisioner \
@@ -66,7 +68,8 @@ helm install postgresql bitnami/postgresql \
   --set primary.initdb.scriptsConfigMap=init-db-scripts \
   --set auth.database=postgres \
   --set primary.persistence.size=8Gi \
-  --set metrics.enabled=false
+  --set metrics.enabled=true
+
 
 helm install statsd-exporter prometheus-community/prometheus-statsd-exporter \
   --set statsd.udpPort=8125 \
@@ -79,10 +82,10 @@ helm install documentserver ./ --set example.enabled=true --set ingress.enabled=
 sleep 60
 kubectl get ingress documentserver -o jsonpath="{.status.loadBalancer.ingress[*].ip}"
 
-helm install prometheus prometheus-community/prometheus
+helm install prometheus -f ./sources/extraScrapeConfigs.yaml prometheus-community/prometheus
 bash ./sources/metrics/get_dashboard.sh
 helm install grafana bitnami/grafana \
-  --set service.port=80 \
+  --set service.ports.grafana=80 \
   --set config.useGrafanaIniFile=true \
   --set config.grafanaIniConfigMap=grafana-ini \
   --set datasources.secretName=grafana-datasource \
