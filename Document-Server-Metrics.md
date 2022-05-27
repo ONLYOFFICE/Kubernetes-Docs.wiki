@@ -47,7 +47,8 @@ The metrics include the following sections with corresponding data
 ### Authorizations
 
 - Average authorization time
-- Number of authorizations 
+- Number of authorizations
+ 
 By authorization here we mean the actions that are performed during the connection establishment. The most important here is the token checks (from the document management system / integrator) and launch of files conversion. 
 Thus, these two metrics provide the average time it takes to perform these authorizations and their number.
 ![image](https://user-images.githubusercontent.com/51915876/165540778-6c74013d-01e4-41ab-9aa1-adb5ccfac765.png)
@@ -57,6 +58,7 @@ Thus, these two metrics provide the average time it takes to perform these autho
 
 - Average time to obtain locking of items in documents when editing
 - Number of locked items in documents when editing
+
 By Get Lock we mean an internal editor command which blocks documents contents, it is mainly used when 'strict' co-editing mode is selected in the editor interface.
 ![image](https://user-images.githubusercontent.com/51915876/170684668-6637b616-5f79-45fb-b41b-ba9d2f440d77.png)
 
