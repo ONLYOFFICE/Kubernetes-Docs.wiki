@@ -27,10 +27,20 @@ The metrics include the following sections with corresponding data
 ![image](https://user-images.githubusercontent.com/51915876/170684592-6359fb6e-5127-45e4-b631-8732e4ded594.png)
 
 
-### Converting
+### Converting Documents
+
+- Average conversion time of documents
+- Number of conversions
+- Quantile (0.5/0.9/0.99). This means that we exclude 1%, 10%, 50% of the highest values respectively, the rest are within either 1 or 3 seconds which is shown on the corresponding quantile graph. 
+
+![image](https://user-images.githubusercontent.com/51915876/170685880-47a7fc8f-c1e0-4a43-8b7e-56c8c5fba129.png)
+
+
+### Converting Process
 
 - Average conversion time. This is the average time it takes to perform any conversion task (x2t usage). Can be used to check if there are any delays with conversion.
 - Number of conversions. This is the number of such conversions performed. Can be used to have a general clue on how many conversions occur.
+- Quantile (0.5/0.9/0.99). This means that we exclude 1%, 10%, 50% of the highest values respectively, the rest are within either 1 or 3 seconds which is shown on the corresponding quantile graph. 
 ![image](https://user-images.githubusercontent.com/51915876/165540614-4d1995f3-67c0-43aa-b6f9-3dccee7ba2cf.png)
 
 
