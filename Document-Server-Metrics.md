@@ -24,6 +24,8 @@ The metrics include the following sections with corresponding data
 
 - Average download time of documents
 - Number of downloaded documents
+![image](https://user-images.githubusercontent.com/51915876/170684592-6359fb6e-5127-45e4-b631-8732e4ded594.png)
+
 
 ### Converting
 
@@ -46,13 +48,18 @@ Thus, these two metrics provide the average time it takes to perform these autho
 - Average time to obtain locking of items in documents when editing
 - Number of locked items in documents when editing
 By Get Lock we mean an internal editor command which blocks documents contents, it is mainly used when 'strict' co-editing mode is selected in the editor interface.
+![image](https://user-images.githubusercontent.com/51915876/170684668-6637b616-5f79-45fb-b41b-ba9d2f440d77.png)
+
 
 ### Saving Changes
 
 - Average time to save changes in documents
 - Number of document saves
+![image](https://user-images.githubusercontent.com/51915876/170684643-91534977-f460-4ff3-a3af-6fd434834331.png)
+
 
 ### Uploading Images
 
 - Average time to open documents with images
 - Number of opening image documents
+![image](https://user-images.githubusercontent.com/51915876/170684746-53482fd5-b97e-493c-882e-26329ea87939.png)
