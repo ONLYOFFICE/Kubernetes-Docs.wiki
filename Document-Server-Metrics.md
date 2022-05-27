@@ -1,4 +1,4 @@
-This article shows and describes the metrics collected from the Document Server that can be visualized using Graphana, for instance.
+This article shows and describes the metrics collected from the Document Server that can be visualized using Grafana, for instance.
 
 The metrics include the following sections with corresponding data
 
