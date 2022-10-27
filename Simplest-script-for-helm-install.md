@@ -17,7 +17,6 @@ helm install rabbitmq bitnami/rabbitmq \
 helm install redis bitnami/redis \
   --set architecture=standalone \
   --set auth.enabled=false \
-  --set image.tag=5.0.7-debian-10-r51 \
   --set metrics.enabled=false
 
 wget -O createdb.sql https://raw.githubusercontent.com/ONLYOFFICE/server/master/schema/postgresql/createdb.sql
